@@ -1,0 +1,115 @@
+<Window x:Class="StanoviApp.Views.UpravnikWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:StanoviApp.Views"
+        Title="Upravnik" Width="960" Height="680"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#F2F2F2" Padding="12,8">
+            <DockPanel>
+                <TextBlock x:Name="NaslovText" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Content="Odjava" Click="Odjava_Click" DockPanel.Dock="Right"
+                        HorizontalAlignment="Right" MinWidth="90"/>
+            </DockPanel>
+        </Border>
+
+        <TabControl Margin="8">
+            <TabItem Header="Zgrade">
+                <views:ZgradeView x:Name="ZgradeView1"/>
+            </TabItem>
+
+            <TabItem Header="Zahtevi">
+                <DockPanel Margin="16">
+                    <StackPanel DockPanel.Dock="Top">
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Zgrada:" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="ZahteviZgradaCombo" Width="280"
+                                      SelectionChanged="ZahteviFilter_Changed"/>
+                            <Label Content="Filter:" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="ZahteviFilterCombo" Width="200" SelectedIndex="0"
+                                      SelectionChanged="ZahteviFilter_Changed">
+                                <ComboBoxItem Content="Na čekanju i potvrđeni"/>
+                                <ComboBoxItem Content="Samo na čekanju"/>
+                                <ComboBoxItem Content="Samo potvrđeni"/>
+                            </ComboBox>
+                            <Button Content="Osveži" Click="OsveziZahteve_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Label Content="Razlog odbijanja (obavezno pri odbijanju):"/>
+                        <TextBox x:Name="RazlogBox"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Potvrdi zahtev" Click="PotvrdiZahtev_Click"/>
+                            <Button Content="Odbij zahtev" Click="OdbijZahtev_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <DataGrid x:Name="ZahteviGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Stanar (JMBG)" Binding="{Binding JmbgStanara}" Width="140"/>
+                            <DataGridTextColumn Header="Zgrada" Binding="{Binding SifraZgrade}" Width="90"/>
+                            <DataGridTextColumn Header="Stan" Binding="{Binding BrojStana}" Width="60"/>
+                            <DataGridTextColumn Header="Datum" Binding="{Binding DatumKreiranja, StringFormat='{}{0:dd.MM.yyyy.}'}" Width="100"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusOpis}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Moje zgrade">
+                <DockPanel Margin="16">
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="Potvrdi zgradu" Click="PotvrdiZgradu_Click"/>
+                        <Button Content="Odbij zgradu" Click="OdbijZgradu_Click"/>
+                        <Button Content="Osveži" Click="OsveziMojeZgrade_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="MojeZgradeGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="90"/>
+                            <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" Width="180"/>
+                            <DataGridTextColumn Header="Naselje" Binding="{Binding Naselje}" Width="140"/>
+                            <DataGridTextColumn Header="Lokacija" Binding="{Binding Lokacija}" Width="160"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Unos stana">
+                <DockPanel Margin="16">
+                    <StackPanel DockPanel.Dock="Top" MaxWidth="460" HorizontalAlignment="Left">
+                        <Label Content="Izaberite zgradu:"/>
+                        <ComboBox x:Name="StanZgradaCombo" DisplayMemberPath="Prikaz"
+                                  SelectionChanged="StanZgrada_Changed"/>
+
+                        <Label Content="Broj stana:"/>
+                        <TextBox x:Name="BrojStanaBox"/>
+
+                        <Label Content="Opis (npr. kvadratura, struktura):"/>
+                        <TextBox x:Name="OpisBox"/>
+
+                        <Label Content="Broj soba:"/>
+                        <TextBox x:Name="BrojSobaBox"/>
+
+                        <Label Content="Maksimalan broj stanara:"/>
+                        <TextBox x:Name="MaxStanaraBox"/>
+
+                        <Button Content="Dodaj stan" Click="DodajStan_Click" Margin="0,12,0,0"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="StanoviGrid" Margin="0,12,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Broj stana" Binding="{Binding BrojStana}" Width="90"/>
+                            <DataGridTextColumn Header="Soba" Binding="{Binding BrojSoba}" Width="70"/>
+                            <DataGridTextColumn Header="Max stanara" Binding="{Binding MaxBrojStanara}" Width="100"/>
+                            <DataGridTextColumn Header="Opis" Binding="{Binding Opis}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

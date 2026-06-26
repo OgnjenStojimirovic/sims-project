@@ -1,0 +1,46 @@
+<UserControl x:Class="StanoviApp.Views.ZgradeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Zgrade" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+            <WrapPanel>
+                <Label Content="Sortiranje:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="SortCombo" Width="200" SelectedIndex="0"
+                          SelectionChanged="Sort_Changed" Margin="0,0,16,6">
+                    <ComboBoxItem Content="Bez sortiranja"/>
+                    <ComboBoxItem Content="Rastuće po spratovima"/>
+                    <ComboBoxItem Content="Opadajuće po spratovima"/>
+                </ComboBox>
+
+                <Label Content="Pretraga:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="KriterijumCombo" Width="250" SelectedIndex="0" Margin="0,0,8,6">
+                    <ComboBoxItem Content="Adresa"/>
+                    <ComboBoxItem Content="Naselje"/>
+                    <ComboBoxItem Content="Broj spratova"/>
+                    <ComboBoxItem Content="Stan: broj soba"/>
+                    <ComboBoxItem Content="Stan: broj stanara"/>
+                    <ComboBoxItem Content="Stan: soba i stanara (npr. 2 &amp; 3 ili 2 | 3)"/>
+                </ComboBox>
+                <TextBox x:Name="VrednostBox" Width="140" VerticalAlignment="Center"/>
+                <Button Content="Pretraži" Click="Pretrazi_Click"/>
+                <Button Content="Prikaži sve" Click="PrikaziSve_Click"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" x:Name="ZgradeGrid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="90"/>
+                <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" Width="200"/>
+                <DataGridTextColumn Header="Naselje" Binding="{Binding Naselje}" Width="140"/>
+                <DataGridTextColumn Header="Lokacija" Binding="{Binding Lokacija}" Width="160"/>
+                <DataGridTextColumn Header="Spratova" Binding="{Binding BrojSpratova}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

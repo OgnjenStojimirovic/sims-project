@@ -1,0 +1,30 @@
+<Window x:Class="StanoviApp.Views.RegistracijaStanaraWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Registracija stanara" Width="380" Height="500"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanMinimize">
+    <StackPanel Margin="24">
+        <TextBlock Text="Registracija stanara" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <Label Content="JMBG"/>
+        <TextBox x:Name="JmbgBox"/>
+
+        <Label Content="Email"/>
+        <TextBox x:Name="EmailBox"/>
+
+        <Label Content="Lozinka"/>
+        <PasswordBox x:Name="LozinkaBox"/>
+
+        <Label Content="Ime"/>
+        <TextBox x:Name="ImeBox"/>
+
+        <Label Content="Prezime"/>
+        <TextBox x:Name="PrezimeBox"/>
+
+        <Label Content="Mobilni telefon"/>
+        <TextBox x:Name="TelefonBox"/>
+
+        <Button Content="Registruj se" Click="Registruj_Click"
+                HorizontalAlignment="Stretch" Margin="0,12,0,0"/>
+    </StackPanel>
+</Window>

@@ -1,0 +1,74 @@
+<Window x:Class="StanoviApp.Views.AdministratorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:StanoviApp.Views"
+        Title="Administrator" Width="920" Height="740"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#F2F2F2" Padding="12,8">
+            <DockPanel>
+                <TextBlock x:Name="NaslovText" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Content="Odjava" Click="Odjava_Click" DockPanel.Dock="Right"
+                        HorizontalAlignment="Right" MinWidth="90"/>
+            </DockPanel>
+        </Border>
+
+        <TabControl Margin="8">
+            <TabItem Header="Zgrade">
+                <views:ZgradeView x:Name="ZgradeView1"/>
+            </TabItem>
+
+            <TabItem Header="Registracija upravnika">
+                <StackPanel Margin="16" MaxWidth="460" HorizontalAlignment="Left">
+                    <TextBlock Text="Registracija novog upravnika"
+                               FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                    <Label Content="JMBG"/>
+                    <TextBox x:Name="U_JmbgBox"/>
+                    <Label Content="Email"/>
+                    <TextBox x:Name="U_EmailBox"/>
+                    <Label Content="Lozinka"/>
+                    <PasswordBox x:Name="U_LozinkaBox"/>
+                    <Label Content="Ime"/>
+                    <TextBox x:Name="U_ImeBox"/>
+                    <Label Content="Prezime"/>
+                    <TextBox x:Name="U_PrezimeBox"/>
+                    <Label Content="Mobilni telefon"/>
+                    <TextBox x:Name="U_TelefonBox"/>
+
+                    <Button Content="Registruj upravnika" Click="RegistrujUpravnika_Click" Margin="0,12,0,0"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Unos zgrade">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16" MaxWidth="460" HorizontalAlignment="Left">
+                        <TextBlock Text="Unos nove zgrade"
+                                   FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                        <Label Content="Šifra zgrade"/>
+                        <TextBox x:Name="Z_SifraBox"/>
+                        <Label Content="Ulica"/>
+                        <TextBox x:Name="Z_UlicaBox"/>
+                        <Label Content="Broj"/>
+                        <TextBox x:Name="Z_BrojBox"/>
+                        <Label Content="Naselje"/>
+                        <TextBox x:Name="Z_NaseljeBox"/>
+                        <Label Content="Grad"/>
+                        <TextBox x:Name="Z_GradBox"/>
+                        <Label Content="Država"/>
+                        <TextBox x:Name="Z_DrzavaBox"/>
+                        <Label Content="Broj spratova"/>
+                        <TextBox x:Name="Z_SpratoviBox"/>
+                        <Label Content="JMBG upravnika zgrade"/>
+                        <TextBox x:Name="Z_JmbgUpravnikaBox"/>
+
+                        <Button Content="Unesi zgradu" Click="UnesiZgradu_Click" Margin="0,12,0,0"/>
+                        <TextBlock Text="Napomena: zgrada postaje vidljiva tek kada je upravnik odobri."
+                                   Foreground="Gray" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

@@ -1,0 +1,5 @@
+﻿Id;JmbgStanara;SifraZgrade;BrojStana;DatumKreiranja;Status;RazlogOdbijanja
+1;2207002800033;Z001;1;2026-06-10T10:00:00.0000000+02:00;Potvrdjen;
+3;2207002800033;Z003;1;2026-06-13T14:15:00.0000000+02:00;Odbijen;Stan je već dodeljen drugom stanaru.
+4;2207002800033;Z001;2;2026-06-18T16:45:00.0000000+02:00;CekaOdobrenje;
+5;2207002800033;Z003;1;2026-06-26T12:59:56.1450742+02:00;Odbijen;Prijavljen je neko za taj stan.
