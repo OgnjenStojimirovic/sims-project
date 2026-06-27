@@ -7,7 +7,7 @@
     <DockPanel>
         <Border DockPanel.Dock="Top" Background="#F2F2F2" Padding="12,8">
             <DockPanel>
-                <TextBlock x:Name="NaslovText" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Naslov}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
                 <Button Content="Odjava" Click="Odjava_Click" DockPanel.Dock="Right"
                         HorizontalAlignment="Right" MinWidth="90"/>
             </DockPanel>
@@ -15,7 +15,7 @@
 
         <TabControl Margin="8">
             <TabItem Header="Zgrade">
-                <views:ZgradeView x:Name="ZgradeView1"/>
+                <views:ZgradeView DataContext="{Binding ZgradeVM}"/>
             </TabItem>
 
             <TabItem Header="Registracija upravnika">
@@ -24,17 +24,17 @@
                                FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
 
                     <Label Content="JMBG"/>
-                    <TextBox x:Name="U_JmbgBox"/>
+                    <TextBox Text="{Binding U_Jmbg, UpdateSourceTrigger=PropertyChanged}"/>
                     <Label Content="Email"/>
-                    <TextBox x:Name="U_EmailBox"/>
+                    <TextBox Text="{Binding U_Email, UpdateSourceTrigger=PropertyChanged}"/>
                     <Label Content="Lozinka"/>
                     <PasswordBox x:Name="U_LozinkaBox"/>
                     <Label Content="Ime"/>
-                    <TextBox x:Name="U_ImeBox"/>
+                    <TextBox Text="{Binding U_Ime, UpdateSourceTrigger=PropertyChanged}"/>
                     <Label Content="Prezime"/>
-                    <TextBox x:Name="U_PrezimeBox"/>
+                    <TextBox Text="{Binding U_Prezime, UpdateSourceTrigger=PropertyChanged}"/>
                     <Label Content="Mobilni telefon"/>
-                    <TextBox x:Name="U_TelefonBox"/>
+                    <TextBox Text="{Binding U_Telefon, UpdateSourceTrigger=PropertyChanged}"/>
 
                     <Button Content="Registruj upravnika" Click="RegistrujUpravnika_Click" Margin="0,12,0,0"/>
                 </StackPanel>
@@ -47,23 +47,23 @@
                                    FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
 
                         <Label Content="Šifra zgrade"/>
-                        <TextBox x:Name="Z_SifraBox"/>
+                        <TextBox Text="{Binding Z_Sifra, UpdateSourceTrigger=PropertyChanged}"/>
                         <Label Content="Ulica"/>
-                        <TextBox x:Name="Z_UlicaBox"/>
+                        <TextBox Text="{Binding Z_Ulica, UpdateSourceTrigger=PropertyChanged}"/>
                         <Label Content="Broj"/>
-                        <TextBox x:Name="Z_BrojBox"/>
+                        <TextBox Text="{Binding Z_Broj, UpdateSourceTrigger=PropertyChanged}"/>
                         <Label Content="Naselje"/>
-                        <TextBox x:Name="Z_NaseljeBox"/>
+                        <TextBox Text="{Binding Z_Naselje, UpdateSourceTrigger=PropertyChanged}"/>
                         <Label Content="Grad"/>
-                        <TextBox x:Name="Z_GradBox"/>
+                        <TextBox Text="{Binding Z_Grad, UpdateSourceTrigger=PropertyChanged}"/>
                         <Label Content="Država"/>
-                        <TextBox x:Name="Z_DrzavaBox"/>
+                        <TextBox Text="{Binding Z_Drzava, UpdateSourceTrigger=PropertyChanged}"/>
                         <Label Content="Broj spratova"/>
-                        <TextBox x:Name="Z_SpratoviBox"/>
+                        <TextBox Text="{Binding Z_Spratovi, UpdateSourceTrigger=PropertyChanged}"/>
                         <Label Content="JMBG upravnika zgrade"/>
-                        <TextBox x:Name="Z_JmbgUpravnikaBox"/>
+                        <TextBox Text="{Binding Z_JmbgUpravnika, UpdateSourceTrigger=PropertyChanged}"/>
 
-                        <Button Content="Unesi zgradu" Click="UnesiZgradu_Click" Margin="0,12,0,0"/>
+                        <Button Content="Unesi zgradu" Command="{Binding UnesiZgraduCommand}" Margin="0,12,0,0"/>
                         <TextBlock Text="Napomena: zgrada postaje vidljiva tek kada je upravnik odobri."
                                    Foreground="Gray" TextWrapping="Wrap" Margin="0,8,0,0"/>
                     </StackPanel>

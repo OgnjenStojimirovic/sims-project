@@ -1,42 +1,41 @@
 using System.Windows;
 using StanoviApp.Models;
+using StanoviApp.ViewModels;
 
 namespace StanoviApp.Views;
 
 public partial class LoginWindow : Window
 {
-    private readonly AppServices _servisi;
+    private readonly LoginViewModel _viewModel;
 
     public LoginWindow(AppServices servisi)
     {
         InitializeComponent();
-        _servisi = servisi;
+        _viewModel = new LoginViewModel(servisi);
+        _viewModel.PrijavaUspesna += OnPrijavaUspesna;
+        _viewModel.RegistracijaZatrazena += OnRegistracijaZatrazena;
+        DataContext = _viewModel;
     }
 
     private void Prijava_Click(object sender, RoutedEventArgs e)
-    {
-        var korisnik = _servisi.Auth.Prijava(EmailBox.Text.Trim(), LozinkaBox.Password);
-        if (korisnik is null)
-        {
-            MessageBox.Show("Pogrešan email ili lozinka.", "Greška",
-                MessageBoxButton.OK, MessageBoxImage.Warning);
-            return;
-        }
+        => _viewModel.ExecutePrijava(LozinkaBox.Password);
 
+    private void Registracija_Click(object sender, RoutedEventArgs e)
+        => _viewModel.ExecuteOtvoriRegistraciju();
+
+    private void OnPrijavaUspesna(Korisnik korisnik)
+    {
         Window glavni = korisnik.Tip switch
         {
-            TipKorisnika.Stanar => new StanarWindow(_servisi, korisnik),
-            TipKorisnika.Upravnik => new UpravnikWindow(_servisi, korisnik),
-            TipKorisnika.Administrator => new AdministratorWindow(_servisi, korisnik),
+            TipKorisnika.Stanar        => new StanarWindow(_viewModel.Servisi, korisnik),
+            TipKorisnika.Upravnik      => new UpravnikWindow(_viewModel.Servisi, korisnik),
+            TipKorisnika.Administrator => new AdministratorWindow(_viewModel.Servisi, korisnik),
             _ => throw new InvalidOperationException("Nepoznat tip korisnika.")
         };
-
         glavni.Show();
         Close();
     }
 
-    private void Registracija_Click(object sender, RoutedEventArgs e)
-    {
-        new RegistracijaStanaraWindow(_servisi) { Owner = this }.ShowDialog();
-    }
+    private void OnRegistracijaZatrazena()
+        => new RegistracijaStanaraWindow(_viewModel.Servisi) { Owner = this }.ShowDialog();
 }
